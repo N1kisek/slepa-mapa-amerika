@@ -30,6 +30,11 @@ button,input{touch-action:manipulation}
 header{padding-block:calc(22px + env(safe-area-inset-top,0px)) 10px}
 h1{font:800 clamp(30px,6vw,46px)/1 var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
 h1 small{display:block;font:600 12px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+/* back to the study hub */
+.home{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:7px 14px 7px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;border-radius:999px;font:700 14px/1 var(--body);transition:border-color .15s}
+.home i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 13px/1 var(--body);font-style:normal;transition:background .15s,color .15s,border-color .15s}
+.home:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (hover:hover){.home:hover{border-color:var(--muted)}.home:hover i{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}}
 .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;padding-block:10px;background:var(--bg)}
 .tab{flex:1 1 0;max-width:210px;min-width:0;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 16px var(--body);padding:10px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -116,6 +121,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 }
 @media (max-width:560px){
   header{padding-block:calc(14px + env(safe-area-inset-top,0px)) 4px}
+  .home{margin-bottom:10px;font-size:13px}
   .tab{max-width:none;font-size:14px;padding:9px 4px}
   .mapbox{height:46vh;min-height:300px;border-radius:14px}
   .card{padding:12px}
@@ -133,7 +139,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 </head>
 <body>
 <div class="wrap">
-  <header><h1><small>Slepá mapa · Severní a Jižní Amerika</small>Slepá mapa Ameriky</h1></header>
+  <header><a class="home" href="https://n1kisek.github.io/studyhub/"><i aria-hidden="true">←</i>Zpět</a><h1><small>Slepá mapa · Severní a Jižní Amerika</small>Slepá mapa Ameriky</h1></header>
 
   <nav class="tabs" role="tablist">
     <button class="tab" id="tab-what" role="tab" aria-selected="true">Co to je?</button>
